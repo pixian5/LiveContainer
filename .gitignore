@@ -8,3 +8,9 @@ xcuserdata
 Resources/Frameworks/OpenSSL.framework
 apps_nightly.json
 Dependencies/OpenSSL.xcframework
+
+# 本地打包产物
+dist/
+LiveContainer.ipa
+Payload/
+tmp/
