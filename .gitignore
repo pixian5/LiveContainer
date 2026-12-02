@@ -14,3 +14,7 @@ dist/
 LiveContainer.ipa
 Payload/
 tmp/
+
+# 本地遗留：旧 OpenSSL 子模块与 dylibify 工具
+OpenSSL/
+dylibify
