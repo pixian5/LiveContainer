@@ -403,7 +403,7 @@ struct LCAppSettingsView: View {
                         .foregroundStyle(.gray)
                 }
             } header: {
-                Text("lc.common.statistics")
+                Text("lc.common.statistics".loc)
             }
 
         }

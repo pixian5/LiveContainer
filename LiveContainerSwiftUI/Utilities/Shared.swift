@@ -11,6 +11,81 @@ import SafariServices
 import Security
 import Combine
 
+enum LCAppLanguage: String, CaseIterable, Identifiable {
+    case system
+    case simplifiedChinese = "zh-Hans"
+    case english = "en"
+
+    static let storageKey = "LCAppLanguage"
+
+    var id: String { rawValue }
+
+    var locale: Locale {
+        switch self {
+        case .system:
+            return .current
+        case .simplifiedChinese:
+            return Locale(identifier: "zh-Hans")
+        case .english:
+            return Locale(identifier: "en")
+        }
+    }
+
+    var bundle: Bundle {
+        switch self {
+        case .system:
+            return .main
+        case .simplifiedChinese:
+            return Self.simplifiedChineseBundle ?? .main
+        case .english:
+            return Self.englishBundle ?? .main
+        }
+    }
+
+    private static let simplifiedChineseBundle: Bundle? = {
+        guard let path = Bundle.main.path(forResource: "zh-Hans", ofType: "lproj") else { return nil }
+        return Bundle(path: path)
+    }()
+
+    private static let englishBundle: Bundle? = {
+        guard let path = Bundle.main.path(forResource: "en", ofType: "lproj") else { return nil }
+        return Bundle(path: path)
+    }()
+
+    var displayName: String {
+        switch self {
+        case .system:
+            return "lc.settings.language.system".loc
+        case .simplifiedChinese:
+            return "lc.settings.language.zhHans".loc
+        case .english:
+            return "lc.settings.language.english".loc
+        }
+    }
+
+    static var current: LCAppLanguage {
+        let stored = UserDefaults.standard.string(forKey: storageKey)
+        return LCAppLanguage(rawValue: stored ?? "") ?? .simplifiedChinese
+    }
+
+    static func applyStoredLanguage() {
+        set(current)
+    }
+
+    static func set(_ language: LCAppLanguage) {
+        UserDefaults.standard.set(language.rawValue, forKey: storageKey)
+        switch language {
+        case .system:
+            UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+        case .simplifiedChinese:
+            UserDefaults.standard.set(["zh-Hans"], forKey: "AppleLanguages")
+        case .english:
+            UserDefaults.standard.set(["en"], forKey: "AppleLanguages")
+        }
+        UserDefaults.standard.synchronize()
+    }
+}
+
 struct LCPath {
     public static let docPath = {
         let fm = FileManager()
@@ -163,7 +238,7 @@ extension String: @retroactive LocalizedError {
     }()
     
     var loc: String {
-        let message = NSLocalizedString(self, comment: "")
+        let message = LCAppLanguage.current.bundle.localizedString(forKey: self, value: self, table: nil)
         if message != self {
             return message
         }

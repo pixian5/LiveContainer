@@ -9,6 +9,7 @@ import SwiftUI
 @main
 struct LiveContainerSwiftUIApp : SwiftUI.App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    @AppStorage(LCAppLanguage.storageKey) private var appLanguage = LCAppLanguage.simplifiedChinese.rawValue
     
     init() {
         let fm = FileManager()
@@ -117,16 +118,22 @@ struct LiveContainerSwiftUIApp : SwiftUI.App {
                 .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
                 .environmentObject(DataManager.shared.model)
                 .environmentObject(LCAppSortManager.shared)
+                .environment(\.locale, appLocale)
         }
         
         if UIApplication.shared.supportsMultipleScenes, #available(iOS 16.1, *) {
             WindowGroup(id: "appView", for: String.self) { $id in
                 if let id {
                     MultitaskAppWindow(id: id)
+                        .environment(\.locale, appLocale)
                 }
             }
 
         }
     }
-    
+
+    private var appLocale: Locale {
+        (LCAppLanguage(rawValue: appLanguage) ?? .simplifiedChinese).locale
+    }
+
 }

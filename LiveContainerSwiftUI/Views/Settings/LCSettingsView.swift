@@ -53,6 +53,8 @@ struct LCSettingsView: View {
     @AppStorage("LCStrictHiding", store: LCUtils.appGroupUserDefault) var strictHiding = false
     @AppStorage("dynamicColors", store: LCUtils.appGroupUserDefault) var dynamicColors = true
     @AppStorage("darkModeIcon", store: LCUtils.appGroupUserDefault) var darkModeIcon = false
+    @AppStorage(LCAppLanguage.storageKey) var appLanguage = LCAppLanguage.simplifiedChinese.rawValue
+    @State private var languageRestartAlert = false
     
     @AppStorage("LCSideJITServerAddress", store: LCUtils.appGroupUserDefault) var sideJITServerAddress : String = ""
     @AppStorage("LCDeviceUDID", store: LCUtils.appGroupUserDefault) var deviceUDID: String = ""
@@ -82,6 +84,23 @@ struct LCSettingsView: View {
     var body: some View {
         NavigationView {
             Form {
+                Section {
+                    Picker(selection: $appLanguage) {
+                        ForEach(LCAppLanguage.allCases) { language in
+                            Text(language.displayName).tag(language.rawValue)
+                        }
+                    } label: {
+                        Text("lc.common.language".loc)
+                    }
+                    .onChange(of: appLanguage) { newValue in
+                        guard let language = LCAppLanguage(rawValue: newValue) else { return }
+                        LCAppLanguage.set(language)
+                        languageRestartAlert = true
+                    }
+                } footer: {
+                    Text("lc.settings.language.restartHint".loc)
+                }
+
                 if sharedModel.multiLCStatus != 2 {
                     Section{
                         if !certificateDataFound {
@@ -378,6 +397,14 @@ struct LCSettingsView: View {
                 }
             }
             .navigationBarTitle("lc.tabView.settings".loc)
+            .alert("lc.settings.language.restartTitle".loc, isPresented: $languageRestartAlert) {
+                Button("lc.settings.language.restartNow".loc, role: .destructive) {
+                    exit(0)
+                }
+                Button("lc.common.cancel".loc, role: .cancel) {}
+            } message: {
+                Text("lc.settings.language.restartHint".loc)
+            }
             .alert("lc.common.error".loc, isPresented: $errorShow){
             } message: {
                 Text(errorInfo)
