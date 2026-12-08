@@ -15,7 +15,7 @@ Crowdin Project: [![Crowdin](https://badges.crowdin.net/livecontainer/localized.
 
 ## 当前开发进度
 
-- 3.8.15：完成简体中文本地化补全，String Catalog 374 条全部有 `zh-Hans`，补齐 SwiftUI 硬编码文案、系统设置包和 App Intents 中文；Debug/Release 完整编译通过，产物 `dist/LiveContainer-3.8.15-zh.ipa`。
+- 3.8.15：完成简体中文本地化补全，String Catalog 374 条全部有 `zh-Hans`，补齐 SwiftUI 硬编码文案、系统设置包和 App Intents 中文；Debug/Release 完整编译通过，产物 `dist/LiveContainer-3.8.15-zh.ipa` 和 `dist/LiveContainer+SideStore-0.7.6-3.8.15-zh.ipa`。
 - 详细记录：[docs/20261208-1500-当前开发进度-豆包.md](docs/20261208-1500-当前开发进度-豆包.md)
 
 ## 下一步待实现

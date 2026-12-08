@@ -114,7 +114,8 @@ xcodebuild -project LiveContainer.xcodeproj -scheme LiveContainer \
 - `zh-Hans.lproj/Localizable.stringsdict` 有 3 个复数 key；
 - 两部分合计 374 个 key，与 String Catalog 一致；
 - `Settings.bundle/zh-Hans.lproj/Root.strings` 已进入最终包；
-- 已打包未签名 IPA：`dist/LiveContainer-3.8.15-zh.ipa`（6.1 MB，供 SideStore 等方式签名安装），SHA-256：`92579de136a2a47dd8a395dfd8916ed47c5b3d020c89ec4c3df753a1d856c855`。
+- 已打包未签名 IPA：`dist/LiveContainer-3.8.15-zh.ipa`（6.1 MB，供 SideStore 等方式签名安装），SHA-256：`92579de136a2a47dd8a395dfd8916ed47c5b3d020c89ec4c3df753a1d856c855`；
+- 已打包未签名组合包：`dist/LiveContainer+SideStore-0.7.6-3.8.15-zh.ipa`（36 MB，内含 SideStore 0.7.6 运行时和小组件），SHA-256：`23fcd8a6247cdf19fd6f957d25d4f873a4a09a1d6a0465b1806294738a5e64b0`。
 
 ## 未完成
 
