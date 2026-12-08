@@ -76,7 +76,7 @@ struct LCAppSettingsView: View {
                             Text("lc.appSettings.tweakFolder".loc)
                                 .foregroundColor(.primary)
                             Spacer()
-                            Text(model.uiTweakFolder == nil ? "None" : model.uiTweakFolder!)
+                            Text(model.uiTweakFolder == nil ? "lc.common.none".loc : model.uiTweakFolder!)
                                 .multilineTextAlignment(.trailing)
                         }
                     }
@@ -171,7 +171,7 @@ struct LCAppSettingsView: View {
                             }
                             .buttonStyle(BorderlessButtonStyle())
                         } else {
-                            Text("No file selected")
+                            Text("lc.appSettings.noFileSelected".loc)
                                 .foregroundColor(.gray)
                         }
                         Button(action: {
@@ -841,7 +841,7 @@ extension LCAppSettingsView : LCContainerViewDelegate {
             }
 
         } catch {
-            errorInfo = "Cannot create Library/Preferences folder!".loc
+            errorInfo = "lc.appSettings.createPreferencesFolderError".loc
             errorShow = true
         }
         return container.containerURL

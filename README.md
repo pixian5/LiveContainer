@@ -11,6 +11,20 @@
 
 Crowdin Project: [![Crowdin](https://badges.crowdin.net/livecontainer/localized.svg)](https://crowdin.com/project/livecontainer) &nbsp;| &nbsp; Documentation:[livecontainer.github.io](https://livecontainer.github.io/docs/intro)
 
+简体中文文档：[README.zh-CN.md](README.zh-CN.md)
+
+## 当前开发进度
+
+- 3.8.15：完成简体中文本地化补全，String Catalog 374 条全部有 `zh-Hans`，补齐 SwiftUI 硬编码文案、系统设置包和 App Intents 中文。
+- 详细记录：[docs/20261208-1500-当前开发进度-豆包.md](docs/20261208-1500-当前开发进度-豆包.md)
+
+## 下一步待实现
+
+- 在真机或可用模拟器上切换到简体中文，逐页验收界面、系统设置和快捷指令。
+- 详细清单：[docs/20261208-1500-下一步待实现-豆包.md](docs/20261208-1500-下一步待实现-豆包.md)
+
+完整文档索引见 [文档索引.md](文档索引.md)。
+
 # LiveContainer
 
 - LiveContainer is an app launcher (not emulator or hypervisor) that allows you to run iOS apps inside it.

@@ -146,7 +146,7 @@ struct LCTweakFolderView : View {
                     Button {
                         Task { await signAllTweaks() }
                     } label: {
-                        Label("sign".loc, systemImage: "signature")
+                        Label("lc.tweakView.sign".loc, systemImage: "signature")
                     }
                 }
 
