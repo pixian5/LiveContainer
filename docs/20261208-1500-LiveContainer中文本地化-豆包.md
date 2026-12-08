@@ -95,13 +95,26 @@ xcrun swiftc -parse <修改过的 6 个 Swift 文件>
 
 结果：全部通过语法解析。
 
-完整 `xcodebuild` 在 `IntentDefinitionCompile` 阶段失败：
+完整 `xcodebuild` 已在真实 Terminal 中通过，Debug 和 Release 均输出 `** BUILD SUCCEEDED **`：
 
-```text
-error: Could not load code generator
+```sh
+xcodebuild -project LiveContainer.xcodeproj -scheme LiveContainer \
+  -configuration Release -sdk iphoneos \
+  -destination 'generic/platform=iOS' \
+  -derivedDataPath /tmp/lc-l10n-rel \
+  CODE_SIGNING_ALLOWED=NO build
 ```
 
-这是本机 Xcode 27.2 对 `ViewApp.intentdefinition` 的已有工具链问题，发生在本次修改的 Swift 文件被编译之前；不是由本地化改动引入。需要用可正常加载 Intent 代码生成器的 Xcode 版本，或在真机/模拟器上做最终界面验收。
+之前通过智能体受限 shell 运行时，`IntentDefinitionCompile` 报 `error: Could not load code generator`。在真实 Terminal 里对同一个 `intentbuilderc` 执行 `--help` 返回的是正常的参数错误，而不是代码生成器加载失败，说明这是受限执行环境造成的误判，不是项目或 Xcode 的问题。
+
+产物校验：
+
+- Release 包版本 `3.8.15`；
+- `zh-Hans.lproj/Localizable.strings` 有 371 个普通 key；
+- `zh-Hans.lproj/Localizable.stringsdict` 有 3 个复数 key；
+- 两部分合计 374 个 key，与 String Catalog 一致；
+- `Settings.bundle/zh-Hans.lproj/Root.strings` 已进入最终包；
+- 已打包未签名 IPA：`dist/LiveContainer-3.8.15-zh.ipa`（6.1 MB，供 SideStore 等方式签名安装），SHA-256：`92579de136a2a47dd8a395dfd8916ed47c5b3d020c89ec4c3df753a1d856c855`。
 
 ## 未完成
 
