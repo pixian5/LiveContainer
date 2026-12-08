@@ -15,13 +15,13 @@ Crowdin Project: [![Crowdin](https://badges.crowdin.net/livecontainer/localized.
 
 ## 当前开发进度
 
-- 3.8.15：完成简体中文本地化补全，String Catalog 374 条全部有 `zh-Hans`，补齐 SwiftUI 硬编码文案、系统设置包和 App Intents 中文；Debug/Release 完整编译通过，产物 `dist/LiveContainer-3.8.15-zh.ipa` 和 `dist/LiveContainer+SideStore-0.7.6-3.8.15-zh.ipa`。
-- 详细记录：[docs/20261208-1500-当前开发进度-豆包.md](docs/20261208-1500-当前开发进度-豆包.md)
+- 3.8.16：同步 upstream/main `5e25b29`，接入 `Security.framework` 签名器并移除 ZSign/OpenSSL 主链路；保留简体中文本地化；Debug/Release 完整编译通过；重建 `dist/LiveContainer+SideStore-0.7.6-3.8.16-zh.ipa`。
+- 详细记录：[docs/20261208-1529-当前开发进度-豆包.md](docs/20261208-1529-当前开发进度-豆包.md)
 
 ## 下一步待实现
 
-- 在真机或可用模拟器上切换到简体中文，逐页验收界面、系统设置和快捷指令。
-- 详细清单：[docs/20261208-1500-下一步待实现-豆包.md](docs/20261208-1500-下一步待实现-豆包.md)
+- 签名安装 3.8.16 组合包到真机，验证 LiveContainer、内置 SideStore、安装/刷新/JIT 和中文界面。
+- 详细清单：[docs/20261208-1529-下一步待实现-豆包.md](docs/20261208-1529-下一步待实现-豆包.md)
 
 完整文档索引见 [文档索引.md](文档索引.md)。
 
