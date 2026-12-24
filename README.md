@@ -15,13 +15,13 @@ Crowdin Project: [![Crowdin](https://badges.crowdin.net/livecontainer/localized.
 
 ## 当前开发进度
 
-- 3.8.17：设置页顶部新增“语言”选择（跟随系统 / 简体中文 / English），默认简体中文；`String.loc` 按所选语言包取词，首次启动不再默认英文；Debug/Release 编译通过，重建 `dist/LiveContainer+SideStore-0.7.6-3.8.17-zh.ipa`。
-- 详细记录：[docs/20261208-1610-当前开发进度-豆包.md](docs/20261208-1610-当前开发进度-豆包.md)
+- 3.8.18：拉取并合并 `upstream/main` `8db9124`（3 个提交），同步 Mach-O 签名、证书校验、隐藏应用解锁和 ShareExtension 书签修复；解决 `Info.plist` 版本冲突并把版本升到 3.8.18；当前 Windows 环境完成静态校验，待在 macOS 编译与打包。
+- 详细记录：[docs/20261224-2353-当前开发进度-豆包.md](docs/20261224-2353-当前开发进度-豆包.md)、[docs/20261224-2353-upstream同步与3.8.18-豆包.md](docs/20261224-2353-upstream同步与3.8.18-豆包.md)
 
 ## 下一步待实现
 
-- 签名安装 3.8.17 组合包到真机，验证语言切换、内置 SideStore 0.7.6、安装/刷新/JIT 和中文界面。
-- 详细清单：[docs/20261208-1610-下一步待实现-豆包.md](docs/20261208-1610-下一步待实现-豆包.md)
+- 在 macOS 执行 Debug / Release 编译验证，重建 `dist/LiveContainer+SideStore-0.7.6-3.8.18-zh.ipa`，并真机验证语言切换、内置 SideStore 0.7.6、安装/刷新/JIT 和隐藏应用解锁。
+- 详细清单：[docs/20261224-2353-下一步待实现-豆包.md](docs/20261224-2353-下一步待实现-豆包.md)
 
 完整文档索引见 [文档索引.md](文档索引.md)。
 
